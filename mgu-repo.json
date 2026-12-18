@@ -1,0 +1,10 @@
+{
+  "id": "mxdrive-control",
+  "name": "M XDrive Control",
+  "version": "0.1.0",
+  "description": "Experimental xDrive control UI prototype for BMW MGU / iDrive 7",
+  "entry": "src/demo.html",
+  "status": "development",
+  "vehicle": "BMW G30 M550i N63",
+  "write_commands_enabled": false
+}
