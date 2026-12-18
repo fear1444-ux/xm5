@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M XDrive Control — Demo</title>
+<style>
+:root{color-scheme:dark;font-family:Arial,sans-serif;background:#101318;color:#f4f6f8}
+body{margin:0;padding:24px;max-width:760px;margin:auto}
+h1{font-size:26px;margin-bottom:6px}.muted{color:#9ba5b1}
+.panel{background:#1b222b;border:1px solid #303b48;border-radius:16px;padding:20px;margin:18px 0}
+.modes{display:flex;gap:8px;flex-wrap:wrap}
+button{background:#2b3542;color:#fff;border:1px solid #455363;border-radius:10px;padding:12px 16px;font-size:15px}
+button.active{background:#1769aa;border-color:#49a7ef}
+.value{font-size:36px;font-weight:700;margin:12px 0}
+input{width:100%;margin:18px 0;accent-color:#42a5f5}
+.split{display:flex;justify-content:space-between;font-size:18px}
+.warning{color:#ffd27a;line-height:1.5}
+small{color:#9ba5b1}
+</style>
+</head>
+<body>
+<h1>M XDrive Control</h1>
+<div class="muted">BMW MGU / iDrive 7 · development demo</div>
+<section class="panel">
+  <h2>Режим привода</h2>
+  <div class="modes" id="modes">
+    <button class="active" data-mode="4WD">4WD</button>
+    <button data-mode="4WD SPORT">4WD Sport</button>
+    <button data-mode="2WD">2WD</button>
+  </div>
+  <p class="muted">Выбор меняет только состояние демонстрационного интерфейса.</p>
+</section>
+<section class="panel">
+  <h2>Целевое распределение (демо)</h2>
+  <div class="value"><span id="front">30</span>:<span id="rear">70</span></div>
+  <div class="split"><span>Передняя ось</span><strong id="frontLabel">30%</strong></div>
+  <input id="split" type="range" min="0" max="100" step="5" value="30" aria-label="Передняя ось">
+  <div class="split"><span>Задняя ось</span><strong id="rearLabel">70%</strong></div>
+  <small>Шаг 5%. Это заданное значение интерфейса, не фактический момент на осях.</small>
+</section>
+<section class="panel">
+  <h2>Состояние системы</h2>
+  <p>Связь с автомобилем: <strong>не подключена</strong></p>
+  <p>Управление DSC / VTG: <strong>не реализовано</strong></p>
+  <p>Запись команд: <strong>заблокирована</strong></p>
+  <p class="warning">Не использовать как реальное средство управления трансмиссией. Поддержка произвольного torque split для конкретных блоков пока не подтверждена.</p>
+</section>
+<script>
+const slider=document.getElementById('split');
+function render(){
+ const f=Number(slider.value),r=100-f;
+ document.getElementById('front').textContent=f;
+ document.getElementById('rear').textContent=r;
+ document.getElementById('frontLabel').textContent=f+'%';
+ document.getElementById('rearLabel').textContent=r+'%';
+}
+slider.addEventListener('input',render);
+document.querySelectorAll('[data-mode]').forEach(button=>{
+ button.addEventListener('click',()=>{
+  document.querySelectorAll('[data-mode]').forEach(b=>b.classList.remove('active'));
+  button.classList.add('active');
+ });
+});
+render();
+</script>
+</body>
+</html>
