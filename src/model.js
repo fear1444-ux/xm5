@@ -7,7 +7,7 @@ export const DEFAULT_STATE = Object.freeze({
 });
 
 export function normalizeSplit(frontPercent) {
-  const front = Math.max(0, Math.min(100, Math.round(frontPercent / 5) * 5));
+  const front = Math.max(0, Math.min(100, Math.round(frontPercent / 10) * 10));
   return Object.freeze({ frontPercent: front, rearPercent: 100 - front });
 }
 
